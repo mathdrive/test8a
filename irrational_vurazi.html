@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математичний тест</title>
+    
+   <!-- Настройки MathJax -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  }
+};
+</script>
+
+<!-- Подключение MathJax -->
+<script id="MathJax-script" defer
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js">
+</script>
+    <script>
+window.addEventListener('load', () => {
+  MathJax.typesetPromise(); // сразу прогоняем все формулы после загрузки
+});
+</script>
+    <style>
+    /* Основной стиль вопросов */
+.question {
+  background-image: url("https://raw.githubusercontent.com/mathdrive/image/refs/heads/main/InShot_20251227_121929694.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Раскрывающиеся блоки*/
+details {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+summary {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+details[open] {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.02);
+}
+
+/* Общие настройки */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #0b1c63; /* благородный тёмно-синий*/
+  background-color: #f6f8ff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Каждый вопрос */
+.question {
+  font-weight: bold;
+  background-image: url("https://raw.githubusercontent.com/mathdrive/image/refs/heads/main/InShot_20251227_121929694.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Отступы между вариантами ответов */
+.options label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Вопросы 1–20: увеличиваем расстояние между буквой и текстом */
+.question ul li {
+  margin-bottom: 16px; /* расстояние между пунктами */
+line-height: 1.6;  /* чтобы текст "дышал"*/
+display: flex; /* для гибкого выравнивания*/
+align-items: center;
+}
+
+/* Создаём отступ между буквой и текстом */
+/*.choice-letter {
+  display: inline-block;
+  width: 45px;         /* регулирует расстояние между буквой и формулой */
+ /* text-align: left;
+  font-weight: bold;
+  margin-right: 10px;
+}
+      /* НОВЫЙ КОД */
+    .choices {
+  list-style: none;
+  padding: 0;
+}
+
+.choices li {
+  margin-bottom: 16px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center; /* Центрируем букву и формулу по вертикали */
+}
+
+.choice-letter {
+  font-weight: bold;
+  width: 50px;       /* Фиксированный отступ для буквы */
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.choice-text {
+  width: 50px;      /* Подберите ширину под самую длинную формулу */
+  text-align: right; /* Выравниваем формулы по их ПРАВОМУ краю */
+  display: block;    /* Чтобы text-align работал корректно */
+}  
+      
+      /* Стиль кнопки підказки */
+.btn-hint {
+  background-color: #f39c12; /* Помаранчевий колір */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.btn-hint:hover {
+  background-color: #e67e22;
+}
+
+/* Стиль картки з підказкою */
+.hint-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-left: 5px solid #e67e22;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease;/*Плавна поява*/
+}
+.hint-content {
+  color: #333;
+  font-weight: normal; /* Щоб текст підказки не був жирним, як питання */
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+      
+/* Кнопка "Перевірити" */
+.check-btn {
+  background-color: #2b4e9e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.check-btn:hover {
+  background-color: #1f3c7a;
+}
+
+/* Поле для открытого ответа */
+.open-answer {
+  width: 200px;
+  padding: 10px;
+  border: 2px solid #2b4e9e;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #0b1c63;
+}
+
+/* Прячем стандартные кружочки */
+.answer-buttons input[type="radio"] {
+  display: none;
+}
+
+/* Стиль кнопок */
+.answer-buttons label {
+  display: inline-block;
+  background-color: #2b4e9e; /* благородный синий */
+  color: white;
+  padding: 10px 20px;
+  margin: 6px;
+  border-radius: 10px; /* скруглённые углы */
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Эффект при наведении */
+.answer-buttons label:hover {
+  background-color: #1f3c7a;
+  transform: scale(1.05);
+}
+
+/* Когда ответ выбран */
+.answer-buttons input[type="radio"]:checked + label {
+  background-color: #3a5cdf;
+box-shadow: 0 0 10px rgba(74, 123, 247, 0.6);
+}
+      
+/* Общий контейнер для задания 21-26*/
+.question {
+  margin-bottom: 40px;
+  color: #0a1a57; /* благородный тёмно-синий*/
+  font-weight: bold;
+}
+
+/* Контейнер для колонок */
+.matching {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px; /* расстояние между колонками */
+  margin-bottom: 12px;
+}
+
+/* Левая и правая колонка */
+.left-column, .right-column {
+  width: 90%; /* чтобы две влезли рядом */
+  background-color: rgba(255, 255, 255, 0.55);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовки в колонках */
+.left-column h4, .right-column h4 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #08205c;
+  text-decoration: underline;
+}
+
+/* Текст в колонках */
+.left-column p, .right-column p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.left-column p {
+  margin-bottom: 30px; /* расстояние между пунктами */
+}
+
+/* Таблица с радиокнопками */
+.match-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.match-table th,
+.match-table td {
+  padding: 8px 10px;
+  border: 1px solid #d0d0d0;
+}
+
+.match-table th {
+  background-color: #e9eefc;
+  color: #0a1a57;
+}
+
+/* Радиокнопки — немного увеличить */
+.match-table input[type="radio"] {
+  transform: scale(1.2);
+  accent-color: #0a1a57; /*благородный синий*/
+}
+
+/* Только для вопроса 22 — уменьшаем шрифт в левой колонке */
+#q22 .left-column p {
+  font-size: 0.97em; /* можно подобрать — 0.9em, 0.85em и т.д. */
+  line-height: 1.3;
+}
+
+.hint {
+  font-size: 0.8em;
+  color: #0b1c63;
+  margin-top: 5px;
+}
+/* Только для вопроса 25 — уменьшаем шрифт в левой колонке */
+#q25 .left-column p {
+  font-size: 0.85em; /* можно подобрать — 0.9em, 0.85em и т.д. */
+  line-height: 1.3;
+}
+
+.hint {
+  font-size: 0.8em;
+  color: #0b1c63;
+  margin-top: 5px;
+}
+/* Стартовый экран теста */
+.test-start {
+  text-align: center;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 40px 20px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.test-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #0b1c63;
+}
+
+.test-intro {
+  font-size: 10px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.start-btn {
+  background-color: #2b4e9e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 30px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.start-btn:hover {
+  background-color: #1f3c7a;
+  transform: scale(1.05);
+}
+
+/* Панель с номерами вопросов */
+
+/* Анимация появления панели навигации */
+.question-nav {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.question-nav.visible {
+  opacity: 1;
+}
+
+/* общ. настройки навигации */
+.question-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px; /* расстояние между кружками */
+  margin: 20px auto;
+  max-width: 700px;
+}
+
+/* стиль кружка */
+.question-nav button {
+  width: 28px; /* уменьшили диаметр */
+  height: 28px;
+  border-radius: 50%; /* полностью круглый */
+  border: 2px solid #0b1c63; /* рамка */
+  background-color: #fff; /* фон пропущенных*/
+  color: #0b1c63; /* цвет цифры */
+  font-weight: 600;
+  font-size: 14px; /* чуть меньше цифры */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* При наведении — светло-синий фон */
+.question-nav button:hover {
+  background-color: #a0b3e6;
+  color: #0b1c63;
+}
+
+/*Отвеченные вопросы — синий фон,цифра белая*/
+.question-nav button.answered:not(.active) {
+  background-color: #0b1c63;
+  color: #fff;
+  border-color: #0b1c63;
+  text-shadow: 0 1px 0 #fff, 0 2px 3px rgba(0,0,0,0.3);
+}
+
+/* Текущий вопрос — только обводка и мягкое свечение */
+.question-nav button.active {
+  background-color: #fff; /* оставляем белый фон, не закрашиваем цифру */
+  color: #0b1c63; /* цвет цифры */
+  border: 1px solid #c0c8e0; /* более выразительная рамка */
+  box-shadow: 0 0 20px rgba(11,28,99,0.5), 0 0 15px rgba(11,28,99,0.3); /* мягкое свечение */
+}
+
+/* При наведении — усиленное свечение, без изменения фона */
+.question-nav button:hover {
+  background-color: #fff; /* фон не меняется*/
+  color: #0b1c63;
+  box-shadow: 0 0 6px 2px rgba(1,28,99,0.5), 0 0 15px rgba(11,28,99,0.4);
+  transform: scale(1.05); /* небольшой эффект увеличения */
+}
+
+/* Контейнер навигационных кнопок */
+#nav-buttons {
+  display: block;
+  justify-content: center; /* выравнивание по центру */
+  gap: 15px; /* расстояние между кнопками */
+  margin: 20px auto;
+}
+
+/* Общий стиль кнопок навигации */
+#nav-buttons button {
+  background-color: #2b4e9e; /* благородный тёмно-синий */
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Подсветка при наведении */
+#nav-buttons button:hover {
+  background-color: #1f3c7a; /* чуть светлее*/
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(74, 123, 247, 0.4);
+}
+
+/* Эффект нажатия */
+#nav-buttons button:active {
+  transform: scale(0.97);
+  box-shadow: none; /* убираем подсветку при нажатии */
+}
+
+/* Убираем фокусную обводку/тень для кнопок навигации */
+#nav-buttons button:focus,
+#nav-buttons button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background-color: #2b4e9e; /* исходный фон*/
+  color: #fff;  /* исходный цвет текста */
+}
+
+
+/* Навигация: полузакрашенный кружок и полностью закрашенный */
+.question-nav button.half {
+  background: linear-gradient(to bottom, #0b1c63 50%, #fff 50%);
+  color: #fff;
+  border-color: #0b1c63;
+  text-shadow: 0 1px 0 #fff, 0 2px 3px rgba(0,0,0,0.3);
+-webkit-text-fill-color: transparent;
+}
+
+.question-nav button.answered {
+  background-color: #0b1c63;
+  color: #fff;
+  border-color: #0b1c63;
+}
+
+
+/* Немного плавнее при смене состояний */
+.question-nav button {
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.2s;
+}
+
+/* ==== ФОН ДЛЯ СТРАНИЦЫ РЕЗУЛЬТАТОВ ==== */
+
+#results-screen {
+  background-image: url("https://i.postimg.cc/t4jzBh2Z/In_Shot_20251128_232217997.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.25);
+  margin-top: 20px;
+}
+
+/*====ЗАГОЛОВОК «ВАШ РЕЗУЛЬТАТ»====*/
+#results-screen h2,
+.results-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #0b1c63;
+  text-shadow: 0 0 6px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+  
+
+/*==== ПАНЕЛЬ С БАЛЛАМИ — В РАМКЕ ====*/
+#results-summary {
+  background: rgba(0,0,0,0.0);
+  border: 2px solid #0b1c63; /* чтобы рамка точно была видна */
+  border-radius: 10px;
+  padding: 5px 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.1;
+  text-align: center;
+  display: inline-block; /*важное дополнение*/
+}
+  
+  
+/* ===Контейнер для кнопок (вопросы 1-20)===*/
+
+#results-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 колонки на телефоне */
+  gap: 10px;
+}
+@media (min-width: 768px) {
+  #results-list {
+    grid-template-columns: repeat(5, 1fr); /* 5 колонок на планшете/ПК */
+  }
+}
+
+/* === Кнопки результата === */
+.result-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* текст слева */
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 120px;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: left;
+  color: #0b1c63; /* весь текст синий */
+  background-color: #fff;
+  border: 2px solid #0b1c63; /* рамка по умолчанию синяя */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* лёгкий объём */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* === Правильный ответ === */
+.result-btn.correct {
+  border-color: #2ecc71; /* зелёная рамка */
+  box-shadow: inset 0 2px 4px rgba(46, 204, 113, 0.2); /* лёгкий inset */
+}
+
+/* === Неправильный ответ === */
+.result-btn.wrong {
+  border-color: #e74c3c; /* красная рамка */
+  box-shadow: inset 0 2px 4px rgba(231, 76, 60, 0.2); /* лёгкий inset */
+}
+
+/* === Неправильный ответ — маленький текст "Правильна відповідь:" === */
+.result-btn .correct-answer {
+  font-size: 10px;
+  margin-top: 4px;
+  color: #0b1c63; /* синий текст */
+}
+
+/* === Строки внутри кнопки === */
+.result-btn .question-title, 
+.result-btn .user-answer {
+  font-size: 14px;
+  margin-bottom: 2px;
+  color: #0b1c63; /* синий текст */
+}
+
+.result-btn .user-answer-label,
+.result-btn .correct-answer-label {
+  color: #0b1c63;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.result-btn .user-answer-values,
+.result-btn .correct-answer-values {
+  color: #0b1c63;
+  margin-left: 8px;
+  margin-bottom: 4px;
+}
+
+/* Подсветка отдельных вариантов */
+.answer.correct-answer-bg {
+  background-color: #2ecc71;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+
+.answer.wrong-answer-bg {
+  background-color: #e74c3c;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+.result-btn .user-answer-values {
+  font-size: 12px; /* меньше, чем заголовки */
+  margin-left: 8px;
+  margin-bottom: 4px;
+}
+@media (max-width: 480px) {
+  .result-btn .user-answer-values {
+    font-size: 12px;
+  }
+}
+/* Размер текста для правильных ответов */
+.result-btn .correct-answer-values {
+  font-size: 14px; /* меньше, чем заголовки */
+  margin-left: 8px;
+  margin-bottom: 4px;
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 480px) {
+  .result-btn .correct-answer-values {
+    font-size: 12px;
+  }
+}
+#question-nav button.correct {
+  background: #4CAF50;
+  color: #fff;
+}
+
+#question-nav button.wrong {
+  background: #E53935;
+  color: #fff;
+}
+
+#question-nav button.half {
+  background: linear-gradient(90deg, #4CAF50 50%, #E53935 50%);
+  color: #fff;
+}
+
+/*нижние кнопки*/
+.results-buttons {
+  display: flex;
+  justify-content: center; /* по центру */
+  gap: 20px; /* расстояние между кнопками */
+  margin-top: 16px;
+}
+
+.results-buttons button {
+  background-color: #2b4e9e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 10px; /* размер шрифта */
+}
+
+.results-buttons button:hover {
+  background-color: #1f3c7a;
+}
+
+/* ДОПОЛНЕНИЕ для кнопки Зааершити тест*/
+#finish-test {
+  display: block;
+  margin: 20px auto;
+  width: fit-content; /* чтобы кнопка не растягивалась */
+}
+
+/*📱Адаптивні стилі для мобільних пристроїв */
+@media (max-width: 480px) {
+  body {
+    font-size: 1.1rem !important;   /* базовий текст ~18px */
+    line-height: 1.5 !important;
+  }
+
+  .question {
+    font-size: 1rem !important;    /* текст у завданнях ~16px */
+  }
+
+  .results-buttons button {
+    font-size: 0.95rem !important;  /* ~15px замість 10px */
+    padding: 10px 18px !important;
+  }
+
+  .test-intro {
+    font-size: 0.9rem !important;   /* ~14px замість 10px */
+    line-height: 1.4 !important;
+  }
+
+  .match-table th,
+  .match-table td {
+    font-size: 0.9rem !important;
+    padding: 6px !important;
+  }
+
+  .question-nav button {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 15px !important;
+}
+</style>
+</head>
+<body>
+
+<!-- Стартовый экран теста -->
+<div id="start-screen" class="card test-start">
+  <div class="card-content">
+    <h2 class="test-title">Тест 8. Ірраціональні вирази</h2>
+    <p class="test-intro">Натисніть на кнопку нижче, щоб розпочати тестування.</p>
+    <button id="start-button" class="btn start-btn">Розпочати тест</button>
+  </div>
+</div>
+  
+<!-- Панель навигации по вопросам -->
+<div id="question-nav" class="question-nav" style="display: none;"></div>
+  
+  <!-- Форма для вопросов -->
+
+  <form id="mathTest">
+
+    <!-- Завдання 1 -->
+<div class="question" id="q1" data-correct="Г">
+  <p>1. Скільки всього цілих чисел містить проміжок \(\displaystyle (\sqrt[4]{15}; \sqrt[3]{130}) \).</p>
+
+  <!-- Варианты ответа -->
+
+    <ul>
+  <li><span class="choice-letter">А.</span> \( 1 \)</li>
+  <li><span class="choice-letter">Б.</span> \( 2 \)</li>
+  <li><span class="choice-letter">В.</span> \( 3 \)</li>
+  <li><span class="choice-letter">Г.&nbsp;</span>\( 4 \)</li>
+  <li><span class="choice-letter">Д.</span>\( 5 \)</li>
+</ul>
+  
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q1')">Показати підказку</button>
+<div id="hint-q1" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Оцініть значення коренів: \(\sqrt[4]{16}=2\), а \(\sqrt[3]{125}=5\).
+  </div>
+</div>
+  
+  <!-- Радио-кнопки для выбора правильного варианта -->
+   <div class="answer-buttons">
+     <input type="radio" name="q1" value="А" id="q1a">
+<label for="q1a" class="square-btn">А</label>
+  <input type="radio" name="q1" value="Б" id="q1b">
+<label for="q1b" class="square-btn">Б</label>
+  <input type="radio" name="q1" value="В" id="q1c">
+<label for="q1c" class="square-btn">В</label>
+  <input type="radio" name="q1" value="Г" id="q1d">
+<label for="q1d" class="square-btn">Г</label>
+  <input type="radio" name="q1" value="Д" id="q1e">
+<label for="q1e" class="square-btn">Д</label>
+ </div>
+   </div>
+    
+  <!-- Задание 2-->
+<div class="question" id="q2" data-correct="А">
+  <p>2. Обчисліть значення виразу:   \( (\sqrt[4]{13} - \sqrt[4]{9}) \cdot (\sqrt[4]{13} + \sqrt[4]{9}) \cdot (\sqrt{13} + 3) \)</p>
+
+  <!-- Варианты ответа -->
+
+  
+<ul class="choices">
+  <li><span class="choice-letter">А.</span><span class="choice-text">\(4\)</span></li>
+  <li> <span class="choice-letter">Б.</span><span class="choice-text"> \( 3\sqrt{13} \)</span></li>
+  <li><span class="choice-letter">В.</span><span class="choice-text"> \(-2\sqrt{13}\)</span></li>
+  <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text"> \( -1 \)</span></li>
+  <li><span class="choice-letter">Д.</span><span class="choice-text"> \( 9 \)</span></li>
+</ul>
+    
+   <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q2')">Показати підказку</button>
+<div id="hint-q2" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Використовуйте формулу: \((a-b)(a+b)=a^{2}-b^{2}\).
+  </div>
+</div>
+  
+    <!-- Радио-кнопки для выбора правильного варианта -->
+
+  <div class="answer-buttons">
+    <input type="radio" name="q2" value="А" id="q2a">
+ <label for="q2a" class="square-btn">А</label>
+    <input type="radio" name="q2" value="Б" id="q2b">
+ <label for="q2b" class="square-btn">Б</label>
+    <input type="radio" name="q2" value="В" id="q2c">
+ <label for="q2c" class="square-btn">В</label>
+    <input type="radio" name="q2" value="Г" id="q2d">
+ <label for="q2d" class="square-btn">Г</label>
+    <input type="radio" name="q2" value="Д" id="q2e">
+ <label for="q2e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+<!-- Задание 3-->
+
+<div class="question" id="q3" data-correct="B">
+  <p>3. Спростіть вираз: \(\displaystyle  \frac{a^{\frac{3}{2}} - b^{\frac{3}{2}}}{\sqrt{a} - \sqrt{b}} - \sqrt{ab} \)</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter" >А.</span><span class="choice-text"style="width: 80px;">\(\displaystyle \sqrt{a} + \sqrt{b} \)</span></li>
+    <li><span class="choice-letter" >Б.</span><span class="choice-text"style="width: 80px;">\(\displaystyle a+b \)</span></li>
+    <li><span class="choice-letter" >В.</span><span class="choice-text"style="width: 80px;"> \(\displaystyle  a-b \)</span></li>
+    <li><span class="choice-letter" >Г.</span><span class="choice-text"style="width: 80px;">\(\displaystyle \sqrt{a} - \sqrt{b} \)</span></li>
+    <li><span class="choice-letter" >Д.</span><span class="choice-text"style="width: 80px;">\(\displaystyle (a+b)^{2} \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q3')">Показати підказку</button>
+<div id="hint-q3" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Використовуйте формули: \(a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})\) та \(a^{\frac{m}{n}}=\sqrt[n]{a^{m}}\).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q3" value="А" id="q3a">
+ <label for="q3a" class="square-btn">А</label>
+    <input type="radio" name="q3" value="Б" id="q3b">
+ <label for="q3b" class="square-btn">Б</label>
+    <input type="radio" name="q3" value="В" id="q3c">
+ <label for="q3c" class="square-btn">В</label>
+    <input type="radio" name="q3" value="Г" id="q3d">
+ <label for="q3d" class="square-btn">Г</label>
+    <input type="radio" name="q3" value="Д" id="q3e">
+ <label for="q3e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 4-->
+
+<div class="question" id="q4" data-correct="Г">
+  <p>4. Знайдіть значення виразу:\[ \sqrt{(2 \sin 30^\circ + 1)^2} + \sqrt{(2 \cos 30^\circ - 1)^2} \]</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text"style="width: 100px;"> \(\displaystyle -1+\sqrt{3} \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text"style="width: 100px;"> \(\displaystyle \sqrt{3} \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text"style="width: 100px;"> \(\displaystyle -\sqrt{3}-1 \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text"style="width: 100px;"> \(\displaystyle 1+\sqrt{3} \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text"style="width: 100px;"> \(\displaystyle 1-\sqrt{3} \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q4')">Показати підказку</button>
+<div id="hint-q4" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Пам'ятайте, що \(\sqrt{x^2} = |x|\).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q4" value="А" id="q4a">
+ <label for="q4a" class="square-btn">А</label>
+    <input type="radio" name="q4" value="Б" id="q4b">
+ <label for="q4b" class="square-btn">Б</label>
+    <input type="radio" name="q4" value="В" id="q4c">
+ <label for="q4c" class="square-btn">В</label>
+    <input type="radio" name="q4" value="Г" id="q4d">
+ <label for="q4d" class="square-btn">Г</label>
+    <input type="radio" name="q4" value="Д" id="q4e">
+ <label for="q4e" class="square-btn">Д</label>
+  </div>
+</div>
+    
+  <!-- Задание 5-->
+
+<div class="question" id="q5" data-correct="A">
+  <p>5. Спростіть вираз: \( \sqrt{(\sqrt{10} - 4)^2} + \sqrt{(\sqrt{10} - 3)^2} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter"style="width: 100px;">А.</span><span class="choice-text">\(\displaystyle 7 \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text"style="width: 100px;">\(\displaystyle 2\sqrt{10}-7 \)</span></li>
+    <li><span class="choice-letter"style="width: 100px;">В.</span><span class="choice-text">\( -3 \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text"style="width: 100px;">\(\displaystyle 7-2\sqrt{10} \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text"style="width: 100px;">\(\displaystyle 2\sqrt{10} \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q5')">Показати підказку</button>
+<div id="hint-q5" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Пам'ятайте, що \(\sqrt{x^2} = |x|\).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q5" value="А" id="q5a">
+ <label for="q5a" class="square-btn">А</label>
+    <input type="radio" name="q5" value="Б" id="q5b">
+ <label for="q5b" class="square-btn">Б</label>
+    <input type="radio" name="q5" value="В" id="q5c">
+ <label for="q5c" class="square-btn">В</label>
+    <input type="radio" name="q5" value="Г" id="q5d">
+ <label for="q5d" class="square-btn">Г</label>
+    <input type="radio" name="q5" value="Д" id="q5e">
+ <label for="q5e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 6-->
+
+<div class="question" id="q6" data-correct="B">
+  <p>6. Обчисліть: \( \sqrt{10} \cdot 100^{\frac{3}{4}} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\( 10 \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\( 100 \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\( 1000 \)</span></li>
+    <li><span class="choice-letter">Г.</span><span class="choice-text">\(1 \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\( \displaystyle \frac{1}{10} \)</span></li>
+  </ul>
+
+   <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q6')">Показати підказку</button>
+<div id="hint-q6" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> Зведіть все до однієї основи \( 10 \). <br>
+      \( \sqrt{10} = 10^{\frac{1}{2}} \), а \( 100 = 10^2 \). <br>
+      При множенні показники степенів додаються: \( a^n \cdot a^m = a^{n+m} \).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q6" value="А" id="q6a">
+ <label for="q6a" class="square-btn">А</label>
+    <input type="radio" name="q6" value="Б" id="q6b">
+ <label for="q6b" class="square-btn">Б</label>
+    <input type="radio" name="q6" value="В" id="q6c">
+ <label for="q6c" class="square-btn">В</label>
+    <input type="radio" name="q6" value="Г" id="q6d">
+ <label for="q6d" class="square-btn">Г</label>
+    <input type="radio" name="q6" value="Д" id="q6e">
+ <label for="q6e" class="square-btn">Д</label>
+  </div>
+</div>
+    
+  <!-- Задание 7-->
+
+<div class="question" id="q7" data-correct="Г">
+  <p>7. Обчисліть: \( (-3 \sqrt[3]{3})^3 \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(27 \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(81\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(-27\)</span></li>
+    <li><span class="choice-letter">Г.</span><span class="choice-text">\(-81\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(-9\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q7')">Показати підказку</button>
+<div id="hint-q7" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> При піднесенні добутку до степеня, кожен множник підноситься до цього степеня окремо: \( (ab)^n = a^n b^n \). <br>
+      Пам'ятайте, що при піднесенні <b>від'ємного</b> числа до <b>непарного</b> степеня результат завжди буде <b>від'ємним</b>: \( (-a)^{2n+1} = -a^{2n+1} \). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q7" value="А" id="q7a">
+ <label for="q7a" class="square-btn">А</label>
+    <input type="radio" name="q7" value="Б" id="q7b">
+ <label for="q7b" class="square-btn">Б</label>
+    <input type="radio" name="q7" value="В" id="q7c">
+ <label for="q7c" class="square-btn">В</label>
+    <input type="radio" name="q7" value="Г" id="q7d">
+ <label for="q7d" class="square-btn">Г</label>
+    <input type="radio" name="q7" value="Д" id="q7e">
+ <label for="q7e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 8-->
+
+<div class="question" id="q8" data-correct="Г">
+  <p>8. Обчисліть: \(\displaystyle \frac{\sqrt{25} - \sqrt{16}}{\sqrt{3}} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text"style="width: 67px;">\(\displaystyle -\frac{1}{\sqrt{3}} \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text"style="width: 60px;">\(\displaystyle -\sqrt{3}\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text"style="width: 60px;">\(\displaystyle \sqrt{3}\)</span></li>
+    <li><span class="choice-letter"style="width: 60px;">Г.</span><span class="choice-text">\(\displaystyle \frac{\sqrt{3}}{3}\)</span></li>
+    <li><span class="choice-letter"style="width: 50px;">Д.</span><span class="choice-text">\( 1 \)</span></li>
+</ul>
+  
+   <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q8')">Показати підказку</button>
+<div id="hint-q8" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+      Щоб позбутися ірраціональності (кореня) у знаменнику, помножте і чисельник, і знаменник дробу на цей самий корінь: \(\displaystyle \frac{a}{\sqrt{b}} =\frac{a \cdot \sqrt{b}}{\sqrt{b} \,\cdot \sqrt{b}}= \frac{a \sqrt{b}}{b} \).
+  </div>
+</div>
+  
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q8" value="А" id="q8a">
+ <label for="q8a" class="square-btn">А</label>
+    <input type="radio" name="q8" value="Б" id="q8b">
+ <label for="q8b" class="square-btn">Б</label>
+    <input type="radio" name="q8" value="В" id="q8c">
+ <label for="q8c" class="square-btn">В</label>
+    <input type="radio" name="q8" value="Г" id="q8d">
+ <label for="q8d" class="square-btn">Г</label>
+    <input type="radio" name="q8" value="Д" id="q8e">
+ <label for="q8e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 9-->
+
+<div class="question" id="q9" data-correct="Д">
+   <p>9. Обчисліть: \( \sqrt[3]{108} - \sqrt[3]{32} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\( -\sqrt[3]{4} \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\( 1 \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\( \sqrt[3]{2} \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\( 4 \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\( \sqrt[3]{4} \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q9')">Показати підказку</button>
+<div id="hint-q9" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+      Розкладіть числа під коренями на множники так, щоб один із них був повним кубом (наприклад, \( 8, 27, 64 \)). <br>
+      Використовуйте властивість: \( \sqrt[3]{a \cdot b} = \sqrt[3]{a} \cdot \sqrt[3]{b} \). Винесіть цілі числа з-під знаків кореня та зведіть подібні доданки.
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q9" value="А" id="q9a">
+ <label for="q9a" class="square-btn">А</label>
+    <input type="radio" name="q9" value="Б" id="q9b">
+ <label for="q9b" class="square-btn">Б</label>
+    <input type="radio" name="q9" value="В" id="q9c">
+ <label for="q9c" class="square-btn">В</label>
+    <input type="radio" name="q9" value="Г" id="q9d">
+ <label for="q9d" class="square-btn">Г</label>
+    <input type="radio" name="q9" value="Д" id="q9e">
+ <label for="q9e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 10-->
+
+<div class="question" id="q10" data-correct="A">
+  <p>10. Чому дорівнює \( \sqrt{16x^2 - 40x + 25} \), якщо \( x < 0 \)?</p>
+
+ <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(4x + 5\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(5-4x\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(4x-5\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(5-2x\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(2x+5\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q10')">Показати підказку</button>
+<div id="hint-q10" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+      Використовуйте формулу квадрата різниці: \( a^2 - 2ab + b^2 = (a - b)^2 \). <br>
+      Пам'ятайте, що \( \sqrt{x^2} = |x| \). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q10" value="А" id="q10a">
+ <label for="q10a" class="square-btn">А</label>
+    <input type="radio" name="q10" value="Б" id="q10b">
+ <label for="q10b" class="square-btn">Б</label>
+    <input type="radio" name="q10" value="В" id="q10c">
+ <label for="q10c" class="square-btn">В</label>
+    <input type="radio" name="q10" value="Г" id="q10d">
+ <label for="q10d" class="square-btn">Г</label>
+    <input type="radio" name="q10" value="Д" id="q10e">
+ <label for="q10e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 11-->
+
+<div class="question" id="q11" data-correct="Б">
+ <p>11. Скоротіть вираз: \(\displaystyle \frac{3a - 48}{2\sqrt{a} - 8} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text"style="width: 100px;">\( 6-3\sqrt{a}\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text"style="width: 100px;">\( 1,5\sqrt{a}+6 \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text"style="width: 100px;">\( 3\sqrt{a}+12 \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text"style="width: 100px;">\( 6-1,5\sqrt{a} \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text"style="width: 100px;">\( 3\sqrt{a}+6\)</span></li>
+  </ul>
+  
+<!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q11')">Показати підказку</button>
+<div id="hint-q11" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+      Подайте число \( a \) як \( \sqrt{a^2} \). <br>
+      Використайте формулу різниці квадратів \( \sqrt{a^2} - \sqrt{b^2} = (\sqrt{a} - \sqrt{b})(\sqrt{a} + \sqrt{b}) \).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q11" value="А" id="q11a">
+ <label for="q11a" class="square-btn">А</label>
+    <input type="radio" name="q11" value="Б" id="q11b">
+ <label for="q11b" class="square-btn">Б</label>
+    <input type="radio" name="q11" value="В" id="q11c">
+ <label for="q11c" class="square-btn">В</label>
+    <input type="radio" name="q11" value="Г" id="q11d">
+ <label for="q11d" class="square-btn">Г</label>
+    <input type="radio" name="q11" value="Д" id="q11e">
+ <label for="q11e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 12-->  
+    <div class="question" id="q12" data-correct="B">
+ <p>12. Спростіть вираз: \(\displaystyle cd \cdot \sqrt[5]{\frac{1}{c^4 d^4}} \).</p>    
+      
+ <ul class="choices"> 
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(c^5 d^5\)</span></li>  
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(\displaystyle \frac{1}{c^4 d^4}\)</span></li>  
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(c^{\frac{1}{5}} d^{\frac{1}{5}}\)</span></li>  
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(c^{-5} d^{-5}\)</span></li>  
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(c^{\frac{1}{4}} d^{\frac{1}{4}}\)</span></li>  
+  </ul>    
+      
+      <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q12')">Показати підказку</button>
+<div id="hint-q12" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+      Використовуйте наступні властивості: \( a \cdot \sqrt[n]{b} = \sqrt[n]{a^n \cdot b} \). <br>
+      \(\displaystyle \frac{x^n}{x^m} = x^{n-m} \).
+  </div>
+</div>
+      
+      <div class="answer-buttons">  
+    <input type="radio" name="q12" value="А" id="q12a">  
+    <label for="q12a" class="square-btn">А</label> 
+      <input type="radio" name="q12" value="Б" id="q12b">  
+      <label for="q12b" class="square-btn">Б</label> 
+      <input type="radio" name="q12" value="В" id="q12c">  
+      <label for="q12c" class="square-btn">В</label> 
+      <input type="radio" name="q12" value="Г" id="q12d">  
+      <label for="q12d" class="square-btn">Г</label> 
+      <input type="radio" name="q12" value="Д" id="q12e">  
+      <label for="q12e" class="square-btn">Д</label>
+  </div>  
+</div>
+  
+  <!-- Задание 13-->
+<div class="question" id="q13" data-correct="Б">
+  <p>13. Знайдіть значення виразу: \( \sqrt{2\sqrt{6} - 1} \cdot \sqrt[4]{25 - 4\sqrt{6}} - 2\sqrt{6} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(0\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(-1\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(\sqrt{6}\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(1\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(-2\sqrt{6}\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q13')">Показати підказку</button>
+<div id="hint-q13" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+     Зверніть увагу на вираз під коренем четвертого степеня: спробуйте подати його як повний квадрат \( (a - b)^2 \). Ось так: \( 25 - 4\sqrt{6} = 1-4\sqrt{6} + 24=1^2-2\cdot 2\sqrt{6}+(2\sqrt{6})^2\). <br>
+     Використайте властивість \( \sqrt[4]{x^2} = \sqrt{|x|} \). <br>
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q13" value="А" id="q13a">
+    <label for="q13a" class="square-btn">А</label>
+    <input type="radio" name="q13" value="Б" id="q13b">
+    <label for="q13b" class="square-btn">Б</label>
+    <input type="radio" name="q13" value="В" id="q13c">
+    <label for="q13c" class="square-btn">В</label>
+    <input type="radio" name="q13" value="Г" id="q13d">
+    <label for="q13d" class="square-btn">Г</label>
+    <input type="radio" name="q13" value="Д" id="q13e">
+    <label for="q13e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 14-->
+<div class="question" id="q14" data-correct="Д">
+  <p>14. Обчисліть значення виразу: \(\displaystyle \frac{5^{\frac{3}{2}} \cdot 8^{\frac{1}{12}}}{9^{\frac{1}{6}}} \cdot \frac{8^{\frac{1}{4}}}{5^{2,5} \cdot 9^{\frac{1}{3}}} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(7,5 \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(15 \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(\displaystyle  \frac{1}{15} \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(\displaystyle  \frac{15}{4} \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(\displaystyle  \frac{2}{15} \)</span></li>
+  </ul>
+
+   <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q14')">Показати підказку</button>
+<div id="hint-q14" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+     Використовуйте властивості степенів з однаковими основами: \( a^n \cdot a^m = a^{n+m} \) та \(\displaystyle \frac{a^n}{a^m} = a^{n-m} \). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q14" value="А" id="q14a">
+    <label for="q14a" class="square-btn">А</label>
+    <input type="radio" name="q14" value="Б" id="q14b">
+    <label for="q14b" class="square-btn">Б</label>
+    <input type="radio" name="q14" value="В" id="q14c">
+    <label for="q14c" class="square-btn">В</label>
+    <input type="radio" name="q14" value="Г" id="q14d">
+    <label for="q14d" class="square-btn">Г</label>
+    <input type="radio" name="q14" value="Д" id="q14e">
+    <label for="q14e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 15-->
+<div class="question" id="q15" data-correct="B">
+  <p>15. Вкажіть значення параметра \( a \), при якому рівняння \( \sqrt{x - 2}(x - a) = 0 \) буде мати лише один корінь.</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\( 2 \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\( 1 \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\( -2 \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\( 0 \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(-1\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q15')">Показати підказку</button>
+<div id="hint-q15" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+   Знайдіть область допустимих значень (ОДЗ) для виразу під коренем: \( x - 2 \ge 0 \). <br>
+   Добуток дорівнює нулю, коли хоча б один із множників дорівнює нулю (\( x_1 = 2 \), \( x_2 = a \)). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q15" value="А" id="q15a">
+    <label for="q15a" class="square-btn">А</label>
+    <input type="radio" name="q15" value="Б" id="q15b">
+    <label for="q15b" class="square-btn">Б</label>
+    <input type="radio" name="q15" value="В" id="q15c">
+    <label for="q15c" class="square-btn">В</label>
+    <input type="radio" name="q15" value="Г" id="q15d">
+    <label for="q15d" class="square-btn">Г</label>
+    <input type="radio" name="q15" value="Д" id="q15e">
+    <label for="q15e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 16-->
+<div class="question" id="q16" data-correct="A">
+  <p>16. Спростіть вираз: \(\displaystyle \sqrt{\frac{1}{\pi^2} \sqrt{\pi \sqrt{\frac{1}{\pi^2}}}} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(\pi\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(\sqrt{\pi^2}\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(\pi^2\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\( \pi^{-1}\)   <li><span class="choice-letter">Д.</span><span class="choice-text">\( \pi^{-2} \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q16')">Показати підказку</button>
+<div id="hint-q16" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Починайте спрощення з найглибшого (внутрішнього) кореня: \(\displaystyle \sqrt{\frac{1}{\pi^2}} = \frac{1}{\pi} \) (враховуючи ОДЗ). <br>
+   Поступово перемножуйте отримані результати та переходьте до зовнішніх коренів. <br>
+   Пам'ятайте: \( \sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a} \).
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q16" value="А" id="q16a">
+    <label for="q16a" class="square-btn">А</label>
+    <input type="radio" name="q16" value="Б" id="q16b">
+    <label for="q16b" class="square-btn">Б</label>
+    <input type="radio" name="q16" value="В" id="q16c">
+    <label for="q16c" class="square-btn">В</label>
+    <input type="radio" name="q16" value="Г" id="q16d">
+    <label for="q16d" class="square-btn">Г</label>
+    <input type="radio" name="q16" value="Д" id="q16e">
+    <label for="q16e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 17-->
+<div class="question" id="q17" data-correct="B">
+  <p>17. Вкажіть проміжок, при якому вираз \( (x - 4)\sqrt{x^2 - x - 2} \) не має змісту.</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(\left[-1;2\right) \)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(\left(1;2\right) \)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(\left(-1;2\right) \)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(\left[-1;2\right] \)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(\left(1;2\right) \)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q17')">Показати підказку</button>
+<div id="hint-q17" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Вираз не має змісту, коли підкореневий вираз є від'ємним. <br>
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q17" value="А" id="q17a">
+    <label for="q17a" class="square-btn">А</label>
+
+    <input type="radio" name="q17" value="Б" id="q17b">
+    <label for="q17b" class="square-btn">Б</label>
+    <input type="radio" name="q17" value="В" id="q17c">
+    <label for="q17c" class="square-btn">В</label>
+    <input type="radio" name="q17" value="Г" id="q17d">
+    <label for="q17d" class="square-btn">Г</label>
+    <input type="radio" name="q17" value="Д" id="q17e">
+    <label for="q17e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 18-->
+<div class="question" id="q18" data-correct="E">
+  <p>18. Спростіть вираз \(\displaystyle \frac{\sqrt{a^2 - 4a + 4}}{a - 2} - \frac{\sqrt{a^2 - 6a + 9}}{3 - a} \), якщо \( 2 < a < 3 \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(1\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(0\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(-1\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(3\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(-2\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q18')">Показати підказку</button>
+<div id="hint-q18" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Використовуйте формули повного квадрата: \( (a-2)^2 \) та \( (a-3)^2 \) та тотожність \( \sqrt{x^2} = |x| \). <br>
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q18" value="А" id="q18a">
+    <label for="q18a" class="square-btn">А</label>
+    <input type="radio" name="q18" value="Б" id="q18b">
+    <label for="q18b" class="square-btn">Б</label>
+    <input type="radio" name="q18" value="В" id="q18c">
+    <label for="q18c" class="square-btn">В</label>
+    <input type="radio" name="q18" value="Г" id="q18d">
+    <label for="q18d" class="square-btn">Г</label>
+    <input type="radio" name="q18" value="Д" id="q18e">
+    <label for="q18e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 19-->
+<div class="question" id="q19" data-correct="C">
+ <p>19. Знайдіть значення виразу: \( \sqrt{6 - 2\sqrt{5}} - \sqrt{6 + 2\sqrt{5}} \).</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(-2\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(2\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(-2\sqrt{5}\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">&nbsp;\(2\sqrt{5}\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">&nbsp;&nbsp;\(0\)</span></li>
+  </ul>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q19')">Показати підказку</button>
+<div id="hint-q19" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Використовуйте властивість \( \sqrt{a^2} = |a| \). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q19" value="А" id="q19a">
+    <label for="q19a" class="square-btn">А</label>
+    <input type="radio" name="q19" value="Б" id="q19b">
+    <label for="q19b" class="square-btn">Б</label>
+    <input type="radio" name="q19" value="В" id="q19c">
+    <label for="q19c" class="square-btn">В</label>
+    <input type="radio" name="q19" value="Г" id="q19d">
+    <label for="q19d" class="square-btn">Г</label>
+    <input type="radio" name="q19" value="Д" id="q19e">
+    <label for="q19e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 20-->
+<div class="question" id="q20" data-correct="D">
+  <p>20. При якому найбільшому цілому значенні параметра \( a \) рівняння \( \sqrt{x - 5} = a + 2 \) має хоча б один корінь, що належить проміжку \( [6; 14] \)?</p>
+
+  <ul class="choices">
+    <li><span class="choice-letter">А.</span><span class="choice-text">\(2\)</span></li>
+    <li><span class="choice-letter">Б.</span><span class="choice-text">\(3\)</span></li>
+    <li><span class="choice-letter">В.</span><span class="choice-text">\(4\)</span></li>
+    <li><span class="choice-letter">Г.&nbsp;</span><span class="choice-text">\(1\)</span></li>
+    <li><span class="choice-letter">Д.</span><span class="choice-text">\(0\)</span></li>
+  </ul>
+
+   <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q20')">Показати підказку</button>
+<div id="hint-q20" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Знайдіть, яких значень набуває функція \( f(x) = \sqrt{x - 5} \), якщо \( x \) знаходиться в межах від 6 до 14. <br>
+      Вираз \( a + 2 \) має перебувати в межах знайдених вами значень (мінімального та максимального). 
+  </div>
+</div>
+  
+  <div class="answer-buttons">
+    <input type="radio" name="q20" value="А" id="q20a">
+    <label for="q20a" class="square-btn">А</label>
+    <input type="radio" name="q20" value="Б" id="q20b">
+    <label for="q20b" class="square-btn">Б</label>
+    <input type="radio" name="q20" value="В" id="q20c">
+    <label for="q20c" class="square-btn">В</label>
+    <input type="radio" name="q20" value="Г" id="q20d">
+    <label for="q20d" class="square-btn">Г</label>
+    <input type="radio" name="q20" value="Д" id="q20e">
+    <label for="q20e" class="square-btn">Д</label>
+  </div>
+</div>
+  
+  <!-- Задание 21 -->
+<div class="question" id="q21">
+  <p>21. Установіть відповідність між виразом (1–3) та його значенням (А–Д), якщо \( x < 0 \).</p>
+
+  <div class="matching">
+    <div class="left-column">
+      <h4>Вирази</h4>
+      <p>1. \(\sqrt{x^2} -x \)</p>
+  <p>2. \( \sqrt[3]{x^3} +x\)</p>
+  <p>3. \(\displaystyle x \cdot \sqrt{\frac{1}{x^2}} \)</p>
+    </div>
+
+    <div class="right-column">
+      <h4>Значення</h4>
+      <p>А. &nbsp;&nbsp;&nbsp;&nbsp;\(2a\)</p>
+      <p>Б. &nbsp;&nbsp;&nbsp;\(-1\)</p>
+      <p>В. &nbsp;\(-2a\)</p>
+      <p>Г. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\(2\)</p>
+      <p>Д. &nbsp;&nbsp;\(-2\)</p>
+    </div>
+  </div>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q21')">Показати підказку</button>
+<div id="hint-q21" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Спростіть кожен вираз (1-3), використовуючи властивості степенів та коренів. <br> Використовуйте властивість \( \sqrt{a^2} = |a| \). 
+  </div>
+</div>
+  
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>А</th>
+        <th>Б</th>
+        <th>В</th>
+        <th>Г</th>
+        <th>Д</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="radio" name="q21-1" value="А"></td>
+        <td><input type="radio" name="q21-1" value="Б"></td>
+        <td><input type="radio" name="q21-1" value="В"></td>
+        <td><input type="radio" name="q21-1" value="Г"></td>
+        <td><input type="radio" name="q21-1" value="Д"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="radio" name="q21-2" value="А"></td>
+        <td><input type="radio" name="q21-2" value="Б"></td>
+        <td><input type="radio" name="q21-2" value="В"></td>
+        <td><input type="radio" name="q21-2" value="Г"></td>
+        <td><input type="radio" name="q21-2" value="Д"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="radio" name="q21-3" value="А"></td>
+        <td><input type="radio" name="q21-3" value="Б"></td>
+        <td><input type="radio" name="q21-3" value="В"></td>
+        <td><input type="radio" name="q21-3" value="Г"></td>
+        <td><input type="radio" name="q21-3" value="Д"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+  <!-- Задание 22 -->
+<div class="question" id="q22">
+  <p>22. Установіть відповідність між виразом (1–3) та тотожно рівним йому виразом (А–Д).</p>
+
+  <div class="matching">
+    <div class="left-column">
+      <h4>Вирази</h4>
+      <p>1. \( \sqrt{3-2\sqrt{2}}\)</p>
+      <p>2. \( \sqrt{4+2\sqrt{2}}\)</p>
+      <p>3. \( \sqrt{7-4\sqrt{2}}\)</p>
+    </div>
+
+    <div class="right-column">
+      <h4>Тотожні вирази</h4>
+      <p>А. &nbsp;&nbsp;\(\displaystyle \frac{1}{\sqrt{3^{-1}}}+\frac{3^{0,5}}{\sqrt{3}}\)</p>
+      <p>Б. &nbsp;&nbsp;\(-2^{1,5}+2^{0,5}\)</p>
+      <p>В. &nbsp;&nbsp;\(\displaystyle -\frac{3^{1,5}}{3}+2\)</p>
+        <p>Г. &nbsp;&nbsp;\(2^{0,5}-\sqrt{3^{0}}\)</p>
+      <p>Д. &nbsp;&nbsp;\(7^{0,5}-3^{1,5}\)</p>
+    </div>
+  </div>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q22')">Показати підказку</button>
+<div id="hint-q22" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Спробуйте подати вираз під великим коренем у вигляді квадрата за формулою $(a \pm b)^2 = a^2 \pm 2ab + b^2$.
+Наприклад, для першого пункту: $3 - 2\sqrt{2}$ — це насправді $(\sqrt{2} - 1)^2$. Пам’ятайте, що $\sqrt{x^2} = |x|$. 
+  </div>
+</div>
+  
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>А</th>
+        <th>Б</th>
+        <th>В</th>
+        <th>Г</th>
+        <th>Д</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="radio" name="q22-1" value="А"></td>
+        <td><input type="radio" name="q22-1" value="Б"></td>
+        <td><input type="radio" name="q22-1" value="В"></td>
+        <td><input type="radio" name="q22-1" value="Г"></td>
+        <td><input type="radio" name="q22-1" value="Д"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="radio" name="q22-2" value="А"></td>
+        <td><input type="radio" name="q22-2" value="Б"></td>
+        <td><input type="radio" name="q22-2" value="В"></td>
+        <td><input type="radio" name="q22-2" value="Г"></td>
+        <td><input type="radio" name="q22-2" value="Д"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="radio" name="q22-3" value="А"></td>
+        <td><input type="radio" name="q22-3" value="Б"></td>
+        <td><input type="radio" name="q22-3" value="В"></td>
+        <td><input type="radio" name="q22-3" value="Г"></td>
+        <td><input type="radio" name="q22-3" value="Д"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+  <!-- Задание 23 -->
+<div class="question" id="q23">
+  <p>23. Установіть відповідність між виразом (1–3) та його значенням (А–Д).</p>
+
+  <div class="matching">
+    <div class="left-column">
+      <h4>Вирази</h4>
+      <p>1. \( 81^{0,25} - \sqrt[3]{-27}\)</p>
+      <p>2. \( (\sqrt[4]{2})^8 \cdot 2^{-1} \)</p>
+      <p>3. \(\displaystyle \frac{\sqrt{12}}{\sqrt{3}} + \sqrt[5]{32} \)</p>
+    </div>
+
+    <div class="right-column">
+      <h4>Значення</h4>
+      <p>А.&nbsp;&nbsp;&nbsp;&nbsp; \(2\)</p>
+      <p>Б. &nbsp;&nbsp;&nbsp;&nbsp;\(3\)</p>
+      <p>В. &nbsp;&nbsp;&nbsp;&nbsp;\(4\)</p>
+      <p>Г. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\(5\)</p>
+      <p>Д. &nbsp;&nbsp;&nbsp;&nbsp;\(6\)</p>
+    </div>
+  </div>
+
+  <!-- Підказка -->
+  <button type="button" class="btn-hint" onclick="toggleHint('hint-q23')">Показати підказку</button>
+<div id="hint-q23" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Пригадайте, що степінь \(0,25\) — це те саме, що корінь 4-го ступеня. Тобто \(81^{0,25} = \sqrt[4]{81}\).<br>
+       Корінь непарного степеня з від’ємного числа завжди існує. Наприклад, \(\sqrt[3]{-27} = -3\).
+  </div>
+</div>
+  
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>А</th>
+        <th>Б</th>
+        <th>В</th>
+        <th>Г</th>
+        <th>Д</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="radio" name="q23-1" value="А"></td>
+        <td><input type="radio" name="q23-1" value="Б"></td>
+        <td><input type="radio" name="q23-1" value="В"></td>
+        <td><input type="radio" name="q23-1" value="Г"></td>
+        <td><input type="radio" name="q23-1" value="Д"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="radio" name="q23-2" value="А"></td>
+        <td><input type="radio" name="q23-2" value="Б"></td>
+        <td><input type="radio" name="q23-2" value="В"></td>
+        <td><input type="radio" name="q23-2" value="Г"></td>
+        <td><input type="radio" name="q23-2" value="Д"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="radio" name="q23-3" value="А"></td>
+        <td><input type="radio" name="q23-3" value="Б"></td>
+        <td><input type="radio" name="q23-3" value="В"></td>
+        <td><input type="radio" name="q23-3" value="Г"></td>
+        <td><input type="radio" name="q23-3" value="Д"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  <!-- Задание 24 -->
+<div class="question" id="q24">
+  <p>24. Установіть відповідність між виразом (1–3) та точкою (А–Д) на координатній прямій, координатою якої є значення виразу, якщо \( \tau = \sqrt{53} - 1 \).</p>
+
+  <div class="coordinate-line" style="margin: 30px 0; text-align: center;">
+  <svg width="500" height="80" viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="40" x2="480" y2="40" stroke="black" stroke-width="2" />
+    <polygon points="480,35 490,40 480,45" fill="black" />
+    
+    <line x1="150" y1="35" x2="150" y2="45" stroke="black" stroke-width="2" />
+    <text x="145" y="65" font-family="Arial" font-size="16">0</text>
+    
+    <line x1="200" y1="35" x2="200" y2="45" stroke="black" stroke-width="2" />
+    <text x="195" y="65" font-family="Arial" font-size="16">1</text>
+
+    <circle cx="60" cy="40" r="4" fill="black" />
+    <text x="55" y="25" font-family="Arial" font-weight="bold" font-size="18">K</text>
+    
+    <circle cx="110" cy="40" r="4" fill="black" />
+    <text x="105" y="25" font-family="Arial" font-weight="bold" font-size="18">L</text>
+    
+    <circle cx="280" cy="40" r="4" fill="black" />
+    <text x="275" y="25" font-family="Arial" font-weight="bold" font-size="18">M</text>
+    
+    <circle cx="340" cy="40" r="4" fill="black" />
+    <text x="335" y="25" font-family="Arial" font-weight="bold" font-size="18">N</text>
+    
+    <circle cx="410" cy="40" r="4" fill="black" />
+    <text x="405" y="25" font-family="Arial" font-weight="bold" font-size="18">P</text>
+  </svg>
+</div>
+  
+  <div class="matching">
+    <div class="left-column">
+      <h4>Вирази</h4>
+      <p>1. \( \sqrt{\tau - 2,28} - 3 \)</p>
+      <p>2. \( \log_6(\tau - 0,28) + 2 \)</p>
+      <p>3. \((\tau - 2,08) \cdot 2^{-1}\)</p>
+    </div>
+
+    <div class="right-column">
+      <h4>Точки</h4>
+      <p>А. &nbsp;&nbsp;&nbsp;&nbsp;\(K\)</p>
+      <p>Б. &nbsp;&nbsp;&nbsp;&nbsp;\(L\)</p>
+      <p>В. &nbsp;&nbsp;&nbsp; \(M\)</p>
+      <p>Г. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\(N\)</p>
+      <p>Д. &nbsp;&nbsp;&nbsp;&nbsp;\(P\)</p>
+    </div>
+  </div>
+
+  <!-- Підказка -->
+   <button type="button" class="btn-hint" onclick="toggleHint('hint-q24')">Показати підказку</button>
+<div id="hint-q24" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Оскільки \(\sqrt{49} < \sqrt{53} < \sqrt{64}\), то \(\sqrt{53} \approx 7,3\). Тоді \(\tau \approx 7,3 - 1 = 6,3\).</li>
+
+        У другому пункті підставте значення \(\tau\) у дужки. <br>Ви отримаєте \(\log_6(6)\), що значно полегшує підрахунок.<br>
+        Спочатку знайдіть числове значення виразу, а потім дивіться на малюнок: точки \(K, L\) відповідають від'ємним числам, а \(M, N, P\) — додатним.
+  </div>
+</div> 
+  
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>А</th>
+        <th>Б</th>
+        <th>В</th>
+        <th>Г</th>
+        <th>Д</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="radio" name="q24-1" value="А"></td>
+        <td><input type="radio" name="q24-1" value="Б"></td>
+        <td><input type="radio" name="q24-1" value="В"></td>
+        <td><input type="radio" name="q24-1" value="Г"></td>
+        <td><input type="radio" name="q24-1" value="Д"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="radio" name="q24-2" value="А"></td>
+        <td><input type="radio" name="q24-2" value="Б"></td>
+        <td><input type="radio" name="q24-2" value="В"></td>
+        <td><input type="radio" name="q24-2" value="Г"></td>
+        <td><input type="radio" name="q24-2" value="Д"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="radio" name="q24-3" value="А"></td>
+        <td><input type="radio" name="q24-3" value="Б"></td>
+        <td><input type="radio" name="q24-3" value="В"></td>
+        <td><input type="radio" name="q24-3" value="Г"></td>
+        <td><input type="radio" name="q24-3" value="Д"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+  
+  <!-- Задание 25 -->
+<div class="question" id="q25">
+  <p>25. Доберіть до кожного початку речення (1–3) його закінчення (А–Д) так, щоб утворилося правильне твердження, якщо \( a > 0 \).</p>
+
+  <div class="matching">
+    <div class="left-column">
+      <h4>Початок речення</h4>
+      <p>1. Якщо \( (6-a)(6+a) + a^2 = b \), то...</p>
+      <p>2. Якщо \( \sqrt{6a} = 6\sqrt{a} \), то...</p>
+      <p>3. Якщо \( \log_6(36a) - \log_6 a = b \), то...</p>
+    </div>
+
+    <div class="right-column">
+      <h4>Закінчення</h4>
+      <p>А. &nbsp;&nbsp;&nbsp;\( b = \log_2 a \)</p>
+      <p>Б. &nbsp;&nbsp;&nbsp;\( b = 36 \)</p>
+      <p>В. &nbsp;&nbsp;&nbsp;\( \displaystyle b = \frac{a}{6} \)</p>
+      <p>Г. &nbsp;&nbsp;&nbsp;&nbsp;\( b = 2 \)</p>
+      <p>Д. &nbsp;&nbsp;&nbsp;\( b = \sqrt{a} \)</p>
+    </div>
+  </div>
+
+   <!-- Підказка -->
+   <button type="button" class="btn-hint" onclick="toggleHint('hint-q25')">Показати підказку</button>
+<div id="hint-q25" class="hint-card" style="display: none;">
+  <div class="hint-content">
+    <strong>💡</strong> 
+  Використовуйте формули скороченого множення та властивості логарифмів.<br>
+    Умова \(a > 0\) дана для того, щоб ви могли сміливо скорочувати вирази на \(\sqrt{a}\) або \(\log(a)\), не боячись ділення на нуль.
+  </div>
+</div> 
+  
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>А</th>
+        <th>Б</th>
+        <th>В</th>
+        <th>Г</th>
+        <th>Д</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="radio" name="q25-1" value="А"></td>
+        <td><input type="radio" name="q25-1" value="Б"></td>
+        <td><input type="radio" name="q25-1" value="В"></td>
+        <td><input type="radio" name="q25-1" value="Г"></td>
+        <td><input type="radio" name="q25-1" value="Д"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="radio" name="q25-2" value="А"></td>
+        <td><input type="radio" name="q25-2" value="Б"></td>
+        <td><input type="radio" name="q25-2" value="В"></td>
+        <td><input type="radio" name="q25-2" value="Г"></td>
+        <td><input type="radio" name="q25-2" value="Д"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="radio" name="q25-3" value="А"></td>
+        <td><input type="radio" name="q25-3" value="Б"></td>
+        <td><input type="radio" name="q25-3" value="В"></td>
+        <td><input type="radio" name="q25-3" value="Г"></td>
+        <td><input type="radio" name="q25-3" value="Д"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+  <!-- Задание 26 -->
+<div class="question" id="q26">
+  <p><strong>26. Обчисліть значення виразу:\[ \sqrt{17 - 4\sqrt{9 + 4\sqrt{5}}} - \sqrt{5} \]</strong></p>
+    <!-- Підказка -->
+   <div style="display: block; margin-bottom: 10px;">
+    <button type="button" class="btn-hint" onclick="toggleHint('hint-q26')">Показати підказку</button>
+  </div>
+
+  <div id="hint-q26" class="hint-card" style="display: none; margin-bottom: 15px;">
+    <div class="hint-content">
+      <strong>💡</strong> 
+      Розгляньте вираз \( 9 + 4\sqrt{5} \). Уявіть, що \( 4\sqrt{5} \) — це подвоєний добуток \( 2ab \), отже \( 4\sqrt{5}=2\cdot2\cdot\sqrt{5} \), а \( 9 = a^2 + b^2 \), тоді \( 9 = 2^2 + 5=2^2+\sqrt{5^2} \).
+    </div>
+  </div>
+  
+    <input type="text" class="open-answer" name="q26" data-correct="18"
+
+       placeholder="Введіть свою відповідь">
+
+  <button type="button" class="check-btn">Підтвердити вибір</button>
+
+  <p class="result"></p>
+
+</div>
+
+<!-- Задание 27 -->
+<div class="question" id="q27">
+  <p><strong>27. Визначте значення параметра \( a \), при якому область визначення виразу\[ \sqrt{x + a} \cdot \sqrt{-2x - a - 6} \]
+        складається з одного єдиного числа.</strong></p>
+  
+    <!-- Підказка -->
+   <div style="display: block; margin-bottom: 10px;">
+    <button type="button" class="btn-hint" onclick="toggleHint('hint-q27')">Показати підказку</button>
+  </div>
+
+  <div id="hint-q27" class="hint-card" style="display: none; margin-bottom: 15px;">
+    <div class="hint-content">
+      <strong>💡</strong> 
+     Згадайте, що вираз під коренем має бути невід’ємним. Запишіть систему нерівностей:
+
+          \[ \begin{cases} x + a \ge 0 \\ -2x - a - 6 \ge 0 \end{cases} \]
+Область визначення — це перетин цих двох розв'язків. Щоб замість проміжку ми отримали лише <b>одне число</b>, ліва межа має дорівнювати правій.      
+    </div>
+  </div>
+  
+  <input type="text" class="open-answer" name="q27" data-correct="18"
+       placeholder="Введіть свою відповідь">
+  <button type="button" class="check-btn">Підтвердити вибір</button>
+  <p class="result"></p>
+</div>
+
+<!-- Задание 28 -->
+<div class="question" id="q28">
+  <p><strong>28. Відомо, що \(x + \sqrt{x^2 + 5} = 10\). Знайдіть значення виразу \(\sqrt{x^2 + 5} - x\).</strong></p>
+  
+   <!-- Підказка -->
+   <div style="display: block; margin-bottom: 10px;">
+    <button type="button" class="btn-hint" onclick="toggleHint('hint-q28')">Показати підказку</button>
+  </div>
+
+  <div id="hint-q28" class="hint-card" style="display: none; margin-bottom: 15px;">
+    <div class="hint-content">
+      <strong>💡</strong> 
+     Не намагайтеся знайти \(x\). Подивіться, що станеться, якщо перемножити ці два вирази:\( (\sqrt{x^2 + 5} + x) \cdot (\sqrt{x^2 + 5} - x) \).    
+    </div>
+  </div>
+  
+  <input type="text" class="open-answer" name="q28" data-correct="18" placeholder="Введіть свою відповідь">
+  
+  <button type="button" class="check-btn">Підтвердити вибір</button>
+  <p class="result"></p>
+</div>
+
+<!-- Задание 29 -->
+<div class="question" id="q29">
+  <p><strong>29. Знайдіть кількість цілих значень \( x \), при яких вираз: 
+        \[ \sqrt[4]{x^2 - 5x + 6} + \sqrt[6]{12 - x - x^2} \] має зміст.</strong></p>
+  
+  <!-- Підказка -->
+   <div style="display: block; margin-bottom: 10px;">
+    <button type="button" class="btn-hint" onclick="toggleHint('hint-q29')">Показати підказку</button>
+  </div>
+
+  <div id="hint-q29" class="hint-card" style="display: none; margin-bottom: 15px;">
+    <div class="hint-content">
+      <strong>💡</strong> 
+    Вираз має зміст, коли обидва підкореневі вирази невід'ємні (оскільки степені коренів 4 та 6 — парні). Складіть систему нерівностей:
+          \[ \begin{cases} x^2 - 5x + 6 \ge 0 \\ 12 - x - x^2 \ge 0 \end{cases} \].
+    </div>
+  </div>
+  
+  <input type="text" class="open-answer" name="q29" data-correct="0" placeholder="Введіть свою відповідь">
+  <button type="button" class="check-btn">Підтвердити вибір</button>
+  <p class="result"></p>
+</div>
+
+<!-- Задание 30 -->
+<div class="question" id="q30">
+  <p><strong>30. Визначте суму всіх цілих значень параметра \( a \in [-15; 15] \), при яких вираз \[ \sqrt[4]{x - 3a + 14} + \frac{1}{\sqrt{2a - x - 1}} \] не має змісту</b> при жодному значенні \( x \).</strong></p>
+  
+   <!-- Підказка -->
+   <div style="display: block; margin-bottom: 10px;">
+    <button type="button" class="btn-hint" onclick="toggleHint('hint-q30')">Показати підказку</button>
+  </div>
+
+  <div id="hint-q30" class="hint-card" style="display: none; margin-bottom: 15px;">
+    <div class="hint-content">
+      <strong>💡</strong> 
+    Спочатку запишіть умови, при яких вираз <b>має</b> зміст (ОДЗ):
+          \[ \begin{cases} x - 3a + 14 \ge 0 \\ 2a - x - 1 > 0 \end{cases} \Rightarrow \begin{cases} x \ge 3a - 14 \\ x < 2a - 1 \end{cases} \].
+<br>
+        Вираз <b>має зміст</b>, якщо проміжок \([3a - 14; 2a - 1)\) існує (тобто ліва межа менша за праву).
+<br> 
+    Вираз <b>НЕ має змісту</b> при жодному \( x \), якщо цей проміжок порожній. Це станеться, коли ліва межа буде <b>більшою або рівною</b> за праву:
+          \[ 3a - 14 \ge 2a - 1 \].
+    </div>
+  </div>
+  
+  <input type="text" class="open-answer" name="q30" data-correct="2" placeholder="Введіть свою відповідь">
+  <button type="button" class="check-btn">Підтвердити вибір</button>
+  <p class="result"></p>
+</div>
+
+<script>
+  // Универсальная проверка всех открытых ответов
+  const buttons = document.querySelectorAll(".check-btn");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const questionDiv = button.parentElement;
+      const input = questionDiv.querySelector(".open-answer");
+      const result = questionDiv.querySelector(".result");
+
+      // Заменяем запятую на точку для parseFloat
+      const correctAnswer = parseFloat(input.dataset.correct.replace(',', '.'));
+      const userAnswer = parseFloat(input.value.replace(',', '.'));
+
+      }
+    });
+  });
+</script>
+  
+ <!-- Блок с результатами -->  
+      
+    <!-- Кнопки навигации -->
+<div id="nav-buttons" style="display: none;">
+ <!-- <button type="button" onclick="prevQuestion()">← Назад</button>
+  <button type="button" onclick="nextQuestion()">Вперед →</button> -->
+  
+  <button id="finish-test" type="button">Завершити тестування</button>
+  
+</div>
+  
+ 
+<!-- результаты -->
+
+<div id="results-screen" class="hidden" style="display:none;">
+
+  <h2 id="results-title">Ваш результат</h2>
+
+  <div id="results-summary"></div>
+
+  <div id="results-list"></div>
+
+  
+
+  <!-- Контейнер для кнопок -->
+
+  <div class="results-buttons">
+
+    <button id="restart-button" type="button">Пройти тест ще раз</button>
+ <a href="https://mathdrive.github.io/vsi.testi/vsi_testi.html">
+    <button id="back-to-list-button" type="button">Перейти до переліку тестів</button>
+
+  </div>
+
+</div>
+
+<!-- Подпись автора -->
+<footer>
+  <h6>Автор: Олена Томашевська</h6>
+</footer>
+
+          <script>
+          // === СТАРТОВАЯ СТРАНИЦА ===
+
+const startScreen = document.getElementById("start-screen");
+
+const startButton = document.getElementById("start-button");
+
+const questionNav = document.getElementById("question-nav");
+
+const questions = Array.from(document.querySelectorAll(".question"));
+
+const navButtons = document.getElementById("nav-buttons");
+
+const finishButton = document.getElementById("finish-test");
+
+
+
+let currentIndex = 0;
+
+let autoNextTimeout;
+
+// Прячем всё при загрузке
+
+questions.forEach(q => q.style.display = "none");
+
+navButtons.style.display = "none";
+
+questionNav.style.display = "none";
+
+// === Правильные ответы ===
+
+const correctAnswers = {
+
+  "q1": "Г", "q2": "А", "q3": "Б", "q4": "Г", "q5": "В",
+
+  "q6": "В", "q7": "Г", "q8": "Г", "q9": "Д", "q10": "Б",
+
+  "q11": "Б", "q12": "В", "q13": "Б", "q14": "Д", "q15": "А",
+
+  "q16": "Г", "q17": "В", "q18": "Б", "q19": "А", "q20": "Г",
+
+  "q21": { "1": "В", "2": "А", "3": "Б" },
+
+  "q22": { "1": "Г", "2": "А", "3": "В" },
+
+  "q23": { "1": "Д", "2": "А", "3": "В" },
+
+  "q24": { "1": "Б", "2": "Г", "3": "В" },
+
+  "q25": { "1": "Б", "2": "В", "3": "Г" },
+
+  "q26": "-2", "q27": "6", "q28": "0,5", "q29": "8", "q30": "42"
+
+};
+
+// === Создаём верхнюю навигацию ===
+
+function createQuestionNav() {
+
+  questionNav.innerHTML = "";
+
+  questions.forEach((q, index) => {
+
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+
+    btn.textContent = index + 1;
+
+    btn.addEventListener("click", () => showQuestion(index));
+
+    questionNav.appendChild(btn);
+
+  });
+
+  updateNavButtons();
+
+}
+
+// === Обновить подсветку кнопок ===
+
+function updateNavButtons() {
+  const navButtons = questionNav.querySelectorAll("button");
+
+  navButtons.forEach((btn, i) => {
+    btn.classList.toggle("active", i === currentIndex);
+
+    // снимаем старые метки
+    btn.classList.remove("answered", "half");
+
+    const q = questions[i];
+
+    // ==== ВОПРОСЫ 1-20 ====
+    if (q.querySelector(".answer-buttons")) {
+      if (q.querySelector("input[type=radio]:checked")) {
+        btn.classList.add("answered");
+      }
+    }
+
+    // ==== ВОПРОСЫ 21-25 ====
+    if (q.querySelector(".match-table")) {
+      const rows = q.querySelectorAll("tbody tr");
+      const answeredCount = Array.from(rows)
+        .filter(tr => tr.querySelector("input[type=radio]:checked")).length;
+
+      if (answeredCount === 3) {
+        btn.classList.add("answered");
+      } else if (answeredCount > 0) {
+        btn.classList.add("half");
+      }
+    }
+    
+// === Блокировка повторного выбора одного и того же варианта (А–Д) в пределах одного вопроса ===
+document.querySelectorAll(".match-table").forEach(table => {
+
+  const rows = table.querySelectorAll("tbody tr");
+
+  rows.forEach(row => {
+    const radios = row.querySelectorAll("input[type=radio]");
+
+    radios.forEach(radio => {
+      radio.addEventListener("change", () => {
+
+        // Собираем выбранные значения (например ["B", "D"])
+        const chosenValues = Array.from(table.querySelectorAll("input[type=radio]:checked"))
+          .map(r => r.value);
+
+        // Для каждой строки
+        rows.forEach(r => {
+
+          const allRadios = r.querySelectorAll("input[type=radio]");
+
+          allRadios.forEach(option => {
+
+            // Если это значение уже выбрано в другом ряду — блокируем
+            if (chosenValues.includes(option.value) && !option.checked) {
+              option.disabled = true;
+            } else {
+              // Иначе — снимаем блокировку
+              option.disabled = false;
+            }
+
+          });
+
+        });
+
+      });
+    });
+  });
+});
+
+    // ==== ВОПРОСЫ 26–30 ====
+    if (q.querySelector(".open-answer")) {
+      const result = q.querySelector(".result");
+
+      if (result && result.textContent.trim() !== "") {
+        btn.classList.add("answered");
+      }
+    }
+  });
+}
+
+// === Показ вопроса ===
+
+function showQuestion(index) {
+
+  questions.forEach(q => q.style.display = "none");
+
+  questions[index].style.display = "block";
+
+  currentIndex = index;
+
+  updateNavButtons();
+
+  if (autoNextTimeout) {
+
+    clearTimeout(autoNextTimeout);
+
+    autoNextTimeout = null;
+
+  }
+
+}
+
+// ==== СТАРТ ТЕСТА ====
+
+startButton.addEventListener("click", () => {
+
+  startScreen.style.display = "none";
+
+  navButtons.style.display = "block";
+
+  questionNav.style.display = "flex";
+
+  questionNav.classList.add("visible"); // ← ВАЖНО!
+
+  createQuestionNav();
+
+  showQuestion(0);
+
+});
+
+// ==== Автопереходы (радиокнопки) ====
+
+document.querySelectorAll(".answer-buttons input[type=radio]")
+
+  .forEach(input => {
+
+    input.addEventListener("change", () => {
+updateNavButtons();
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);
+
+      autoNextTimeout = setTimeout(() => {
+
+        if (currentIndex < questions.length - 1) showQuestion(currentIndex + 1);
+
+      }, 3000);
+
+    });
+
+  });
+
+// ==== Автопереход (таблицы соответствия 21–25) ====
+
+document.querySelectorAll(".match-table").forEach(table => {
+
+  const qDiv = table.closest(".question");
+
+  const radios = table.querySelectorAll("input[type='radio']");
+
+  let tableTimeout;
+
+  radios.forEach(radio => {
+
+    radio.addEventListener("change", () => {
+
+      const rows = table.querySelectorAll("tbody tr");
+
+      const allSelected = Array.from(rows)
+
+        .every(tr => tr.querySelector("input[type='radio']:checked"));
+      
+      if (allSelected) {
+        
+        updateNavButtons();
+
+        clearTimeout(tableTimeout);
+
+        tableTimeout = setTimeout(() => {
+
+          const index = questions.indexOf(qDiv);
+
+          if (index < questions.length - 1) showQuestion(index + 1);
+
+        }, 3000);
+
+      }
+
+    });
+
+  });
+
+});
+
+// ==== Автопереход кнопки "Підтвердити вибір" 26–30 ====
+document.querySelectorAll(".check-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const qDiv = button.closest(".question");
+    const input = qDiv.querySelector(".open-answer");  // поле с ответом
+    const result = qDiv.querySelector(".result");      // контейнер для отметки ответа
+
+    if (!input || !result) return;                     // если нет полей — выходим
+
+    // Отмечаем, что ответ дан, чтобы навигация закрасила кружок
+    result.textContent = "✔ Відповідь отримано";
+
+    // Обновляем верхние кружки
+    updateNavButtons();
+
+    // Автопереход через 3 секунды
+    setTimeout(() => {
+      const index = questions.indexOf(qDiv);
+      if (index < questions.length - 1) showQuestion(index + 1);
+    }, 3000);
+  });
+});
+
+// === Нижняя навигация ===
+
+window.nextQuestion = function () {
+
+  if (currentIndex < questions.length - 1) showQuestion(currentIndex + 1);
+
+};
+
+window.prevQuestion = function () {
+
+  if (currentIndex > 0) {
+
+    showQuestion(currentIndex - 1);
+
+  } else {
+
+    questions.forEach(q => q.style.display = "none");
+
+    startScreen.style.display = "block";
+
+    navButtons.style.display = "none";
+
+    questionNav.style.display = "none";
+
+  }
+
+};
+
+// === ОКРАШИВАНИЕ КРУЖКОВ ПОСЛЕ ЗАВЕРШЕНИЯ ===
+function applyFinalNavColors() {
+  const navBtns = questionNav.querySelectorAll("button");
+
+  navBtns.forEach((btn, index) => {
+    const qNum = index + 1;
+    let btnClass = "";
+
+    // Вопросы 1–20 (радио)
+    if (qNum >= 1 && qNum <= 20) {
+      const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+      const correct = correctAnswers[`q${qNum}`];
+      btnClass = (selected && selected.value === correct) ? "correct" : "wrong";
+    }
+
+    // Вопросы 21–25 (таблицы соответствия)
+    else if (qNum >= 21 && qNum <= 25) {
+      const qId = `q${qNum}`;
+      const correctObj = correctAnswers[qId];
+      let total = Object.keys(correctObj).length;
+      let correctCount = 0;
+
+      Object.keys(correctObj).forEach(key => {
+        const selected = document.querySelector(`input[name="${qId}-${key}"]:checked`);
+        if (selected && selected.value === correctObj[key]) correctCount++;
+      });
+
+      if (correctCount === total) btnClass = "correct";
+      else if (correctCount === 0) btnClass = "wrong";
+      else btnClass = "half"; // частично верно
+    }
+
+    // Вопросы 26–30 (открытые)
+    else if (qNum >= 26 && qNum <= 30) {
+      const input = document.querySelector(`input[name="q${qNum}"]`);
+      const userAns = input ? input.value.trim() : "";
+      const correct = correctAnswers[`q${qNum}`];
+      btnClass = (userAns.toLowerCase() === String(correct).toLowerCase()) ? "correct" : "wrong";
+    }
+
+    btn.classList.remove("correct", "wrong", "half");
+    if (btnClass) btn.classList.add(btnClass);
+  });
+}
+  // ===== Обработчик кнопки "Завершити тестування" =====
+// ===== Обработчик кнопки "Завершити тестування" =====
+
+finishButton.addEventListener("click", () => {
+
+  if (autoNextTimeout) {
+
+    clearTimeout(autoNextTimeout);
+
+    autoNextTimeout = null;
+
+  }
+
+  let score = 0;
+
+  const resultsList = document.getElementById("results-list");
+
+  resultsList.innerHTML = ""; // очищаем перед вставкой
+
+  // ===== Вопросы 1–20 =====
+
+  for (let i = 1; i <= 20; i++) {
+
+    const q = "q" + i;
+
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+
+    const correct = correctAnswers[q];
+
+    const userAnswer = selected ? selected.value : "—";
+
+    const userCorrect = selected && selected.value === correct;
+
+    if (userCorrect) score += 1;
+
+    const btn = document.createElement("div");
+
+    btn.className = "result-btn " + (userCorrect ? "correct" : "wrong");
+
+    btn.innerHTML = `
+
+      <div class="question-title">Питання ${i}</div>
+
+      <div class="user-answer">Ваша відповідь: ${userAnswer}</div>
+
+      ${!userCorrect ? `<div class="correct-answer">Правильна відповідь: ${correct}</div>` : ''}
+
+    `;
+
+    resultsList.appendChild(btn);
+
+  }
+
+// ======= Вопросы 21–25 =======
+for (let i = 21; i <= 25; i++) {
+  const q = "q" + i;
+  const correctObj = correctAnswers[q];
+
+  let localScore = 0;
+  let answersLine = "";  // строка из 1-А 2-Б 3-В
+  let correctLine = "";  // правильная строка (если нужны исправления)
+
+  Object.keys(correctObj).forEach(key => {
+    const selected = document.querySelector(`input[name="${q}-${key}"]:checked`);
+    const userAnswer = selected ? selected.value : "—";
+    const isCorrect = userAnswer === correctObj[key];
+
+    if (isCorrect) localScore++;
+
+    // добавляем ответ с подсветкой (но БЕЗ span.match-item)
+    answersLine += `
+      <span class="answer ${isCorrect ? 'correct-answer-bg' : 'wrong-answer-bg'}">
+        ${key}-${userAnswer}
+      </span>
+    `;
+
+    correctLine += `${key}-${correctObj[key]} `;
+  });
+
+  score += localScore;
+
+  const btn = document.createElement("button");
+
+  if (localScore === Object.keys(correctObj).length)
+    btn.className = "result-btn correct";
+  else if (localScore === 0)
+    btn.className = "result-btn wrong";
+  else
+    btn.className = "result-btn half";
+
+  btn.innerHTML = `
+    <div class="question-title">Питання ${i}</div>
+
+    <div class="user-answer-label">Ваша відповідь:</div>
+    <div class="user-answer-values">${answersLine}</div>
+
+    ${localScore === Object.keys(correctObj).length ? "" : `
+      <div class="correct-answer-label">Правильна відповідь:</div>
+      <div class="correct-answer-values">${correctLine}</div>
+    `}
+  `;
+
+  resultsList.appendChild(btn);
+}
+  // ===== Вопросы 26–30 =====
+
+  for (let i = 26; i <= 30; i++) {
+
+    const q = "q" + i;
+
+    const input = document.querySelector(`input[name="${q}"]`);
+
+    const userAnswer = input ? input.value.trim() : "";
+
+    const correct = correctAnswers[q];
+
+    const userCorrect = userAnswer.toLowerCase() === correct.toLowerCase();
+
+    if (userCorrect) score += 2;
+
+    const btn = document.createElement("div");
+
+    btn.className = "result-btn " + (userCorrect ? "correct" : "wrong");
+
+    btn.innerHTML = `
+
+      <div class="question-title">Питання ${i}</div>
+
+      <div class="user-answer">Ваша відповідь: ${userAnswer || "—"}</div>
+
+      ${!userCorrect ? `<div class="correct-answer">Правильна відповідь: ${correct}</div>` : ''}
+
+    `;
+
+    resultsList.appendChild(btn);
+
+  }
+
+  // ===== Показываем результаты =====
+
+  const percent = Math.round((score / 45) * 100);
+
+  document.getElementById("results-summary").innerHTML = `
+
+    <p><b>Набрано балів:</b> ${score} із 45</p>
+
+    <p><b>Результат:</b> ${percent}%</p>
+
+  `;
+
+  // Показываем блок с результатами
+
+  document.getElementById("results-screen").style.display = "block";
+
+  // Показываем верхнюю навигацию над результатами
+
+  questionNav.style.display = "flex";
+
+  // Прячем нижние кнопки
+
+  navButtons.style.display = "none";
+
+  // Прячем вопросы
+
+  questions.forEach(q => q.style.display = "none");
+
+  // Раскрасить кружки сверху
+
+  applyFinalNavColors();
+
+});
+
+// ===== Функция перехода к вопросу =====
+
+function goToQuestion(num) {
+
+  // Прячем результаты
+
+  document.getElementById("results-screen").style.display = "none";
+
+  // Показываем нужный вопрос
+
+  questions.forEach((q, index) => {
+
+    q.style.display = (index === num - 1) ? "block" : "none";
+
+  });
+
+  // Восстанавливаем навигацию
+
+  questionNav.style.display = "flex";
+
+  navButtons.style.display = "flex";
+
+}
+// Кнопка "Пройти тест ще раз"
+
+// ===== Кнопка "Пройти тест ще раз" =====
+
+document.getElementById("restart-button").onclick = (event) => {
+
+  event.preventDefault();
+
+  // Сброс текущего индекса и автоперехода
+
+  currentIndex = 0;
+
+  if (autoNextTimeout) {
+
+    clearTimeout(autoNextTimeout);
+
+    autoNextTimeout = null;
+
+  }
+
+  // Скрыть экран результатов
+
+  document.getElementById("results-screen").style.display = "none";
+
+  // Скрыть все вопросы
+
+  questions.forEach(q => q.style.display = "none");
+
+  // Сброс всех ответов
+
+  document.querySelectorAll('input').forEach(inp => {
+
+    if (inp.type === "radio" || inp.type === "checkbox") inp.checked = false;
+
+    else inp.value = "";
+
+  });
+
+  // Сброс отмеченных результатов для открытых вопросов (26–30)
+
+questions.forEach(q => {
+
+  const resultEl = q.querySelector(".result");
+
+  if (resultEl) resultEl.textContent = "";
+
+});
+  
+  // Сброс результатов
+
+  document.getElementById("results-list").innerHTML = "";
+
+  document.getElementById("results-summary").innerHTML = "";
+
+  // Сброс цветов верхней навигации
+
+  document.querySelectorAll('#question-nav button').forEach(btn => {
+
+    btn.className = ''; // убираем все классы correct/wrong/half/active/answered
+
+  });
+
+  // Показ стартового экрана
+
+  startScreen.style.display = "block";
+
+  // Скрыть навигацию и нижние кнопки до старта теста
+
+  questionNav.style.display = "none";
+
+  navButtons.style.display = "none";
+
+};
+ // === ФУНКЦІЯ ДЛЯ ПІДКАЗОК ===
+
+// Обробник завантаження для MathJax
+window.addEventListener('load', () => {
+  if (window.MathJax) {
+    MathJax.typesetPromise();
+  }
+});
+
+function toggleHint(hintId) {
+  // Важливо: використовуємо window.event для сумісності, якщо event не передано явно
+  const e = window.event;
+  const hintElement = document.getElementById(hintId);
+  const button = e.target; 
+
+  if (!hintElement) return;
+
+  if (hintElement.style.display === "none" || hintElement.style.display === "") {
+    hintElement.style.display = "block";
+    button.textContent = "Приховати підказку";
+    
+    // Якщо відкрили підказку, зупиняємо автоперехід, щоб користувач встиг прочитати
+    if (typeof autoNextTimeout !== 'undefined') {
+      clearTimeout(autoNextTimeout);
+    }
+
+    // Перемальовуємо формули саме в цій підказці
+    if (window.MathJax) {
+      MathJax.typesetPromise([hintElement]);
+    }
+  } else {
+    hintElement.style.display = "none";
+    button.textContent = "Показати підказку";
+  }
+}           
+    </script>
+</body>
+</html>
